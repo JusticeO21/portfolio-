@@ -1,0 +1,6 @@
+{
+  "outputFile": "contentful/types.d.ts",
+  "contentFile": "contentful/export.json",
+  "contentModelOnly": true,
+  "filterModels": ["portfolio"]
+}

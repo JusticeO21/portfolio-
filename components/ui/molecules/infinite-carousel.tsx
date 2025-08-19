@@ -1,6 +1,6 @@
 "use client";
 
-import { useAnimationFrame } from "motion/react";
+import { useAnimationFrame } from "framer-motion";
 import { useRef, ReactNode } from "react";
 
 interface InfiniteCarouselProps<T> {
@@ -15,7 +15,7 @@ interface InfiniteCarouselProps<T> {
 export function InfiniteCarousel<T>({
   items,
   renderItem,
-  speed = 70,
+  speed = 20,
   direction = "left",
   className = "",
   itemClassName = "",
@@ -26,11 +26,9 @@ export function InfiniteCarousel<T>({
   useAnimationFrame((t, delta) => {
     if (!containerRef.current) return;
 
-    // Calculate movement based on direction
     const movement = (delta / 1000) * speed * (direction === "left" ? -1 : 1);
     baseX.current += movement;
 
-    // Snap back when we've scrolled halfway to avoid visible gaps
     const scrollWidth = containerRef.current.scrollWidth / 2;
     if (Math.abs(baseX.current) >= scrollWidth) {
       baseX.current = 0;
@@ -39,14 +37,13 @@ export function InfiniteCarousel<T>({
     containerRef.current.style.transform = `translateX(${baseX.current}px)`;
   });
 
-  // Double the items to ensure seamless looping
   const slides = [...items, ...items];
 
   return (
     <div className={`overflow-hidden ${className}`}>
       <div ref={containerRef} className="flex gap-4">
         {slides.map((item, i) => (
-          <div key={`${i}-${JSON.stringify(item)}`} className={itemClassName}>
+          <div key={`${i}-`} className={itemClassName}>
             {renderItem(item, i)}
           </div>
         ))}

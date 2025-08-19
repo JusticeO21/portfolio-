@@ -2,8 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Card, CardContent, Button } from "@/components/ui";
 import { useTheme } from "next-themes";
-import { Sun, Moon } from "lucide-react";
-
+import { SunIcon, EclipseIcon } from "lucide-react";
 export const ThemeControls = () => {
   const [mounted, setMounted] = useState(false);
   const { theme, setTheme } = useTheme();
@@ -15,21 +14,21 @@ export const ThemeControls = () => {
   const themeButtons = [
     {
       value: "light",
-      Icon: Sun,
-      activeClass: "shadow-lg bg-white",
+      Icon: SunIcon,
+      activeClass: "shadow-lg bg-secondary",
       iconClass: "group-hover:fill-amber-400 group-hover:text-amber-400",
     },
     {
       value: "dark",
-      Icon: Moon,
-      activeClass: "shadow-lg bg-black",
+      Icon: EclipseIcon,
+      activeClass: "shadow-lg bg-secondary",
       iconClass: "",
     },
   ];
 
   const baseButtonClass = `
     hover:bg-transparent group py-5 bg-transparent shadow-none
-    flex-1 text-gray-400 cursor-pointer size-auto text-center
+    flex-1 text-secondary-foreground cursor-pointer size-auto text-center
   `;
 
   const baseIconClass = `
@@ -38,9 +37,8 @@ export const ThemeControls = () => {
   `;
 
   if (!mounted) {
-    // Return a skeleton loader or null while waiting for client-side mount
     return (
-      <Card className="shadow-none bg-white/20 w-full p-2">
+      <Card className="shadow-none bg-primary w-full p-2">
         <CardContent className="flex gap-1 items-center w-full p-0 bg-transparent">
           {themeButtons.map(({ value }) => (
             <Button
@@ -57,7 +55,7 @@ export const ThemeControls = () => {
   }
 
   return (
-    <Card className="shadow-none bg-white/20 w-full p-2 dark:bg-black/20">
+    <Card className="shadow-none bg-primary w-full p-2">
       <CardContent className="flex gap-1 items-center w-full p-0 bg-transparent">
         {themeButtons.map(({ value, Icon, activeClass, iconClass }) => (
           <Button

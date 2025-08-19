@@ -1,44 +1,102 @@
 "use client";
-import { InfiniteCarousel } from "../molecules";
-import { ComponentIcon } from "lucide-react";
-import React from "react";
 
-interface ItemProps {
+import { InfiniteCarousel } from "../molecules";
+import { LoaderIcon } from "lucide-react";
+import React from "react";
+import { cn } from "@/lib";
+
+interface ProfileItem {
   name: string;
   title: string;
+  icon?: React.ReactNode;
 }
 
-const DEFAULT_ITEMS_COUNT = 7;
-const DEFAULT_ITEM = { name: "justice", title: "frontend-dev" };
+interface ProfileBannerProps {
+  items?: ProfileItem[];
+  itemsCount?: number;
+  className?: string;
+  carouselClassName?: string;
+  itemClassName?: string;
+  speed?: "slow" | "medium" | "fast";
+  variant?: "default" | "minimal";
+}
 
-const Item = ({ name, title }: ItemProps) => {
+const DEFAULT_ITEM: ProfileItem = {
+  name: "justice",
+  title: "frontend-dev",
+  icon: <LoaderIcon size={10} className="animate-spin" />,
+};
+
+const SPEED_VARIANTS = {
+  slow: 50,
+  medium: 30,
+  fast: 15,
+};
+
+const ProfileItem = ({
+  name,
+  title,
+  icon = DEFAULT_ITEM.icon,
+  className,
+}: ProfileItem & { className?: string }) => {
   return (
-    <div className="w-full flex flex-1 gap-2 items-center">
-      <span>{name.toUpperCase()}</span>
-      <ComponentIcon size={10} className="animate-spin" />
-      <span className="font-bold whitespace-nowrap">{title.toUpperCase()}</span>
+    <div
+      className={cn("w-full flex flex-1 gap-2 items-center px-2", className)}
+    >
+      <span className="text-secondary-foreground font-thin tracking-wider">
+        {name.toUpperCase()}
+      </span>
+      {icon}
+      <span className="font-bold whitespace-nowrap tracking-wider">
+        {title.toUpperCase()}
+      </span>
     </div>
   );
 };
 
 export const ProfileBanner = ({
-  itemsCount = DEFAULT_ITEMS_COUNT,
-}: {
-  itemsCount?: number;
-}) => {
-  const items = React.useMemo(
-    () => Array(itemsCount).fill(DEFAULT_ITEM),
-    [itemsCount]
-  );
+  items: propItems,
+  itemsCount = 7,
+  className = "",
+  carouselClassName = "",
+  itemClassName = "",
+  speed = "medium",
+  variant = "default",
+}: ProfileBannerProps) => {
+  const items = React.useMemo(() => {
+    if (propItems && propItems.length > 0) {
+      return propItems.map((item) => ({
+        ...DEFAULT_ITEM,
+        ...item,
+        icon: item.icon || DEFAULT_ITEM.icon,
+      }));
+    }
+    return Array(itemsCount).fill(DEFAULT_ITEM);
+  }, [propItems, itemsCount]);
+  const speedValue = SPEED_VARIANTS[speed];
 
   return (
-    <div className="w-full bg-white/30 rounded-2xl p-3 overflow-hidden">
+    <div
+      className={cn(
+        "w-full bg-primary rounded-2xl p-3 overflow-hidden",
+        {
+          "bg-transparent p-0": variant === "minimal",
+          "border border-border": variant === "minimal",
+        },
+        className
+      )}
+    >
       <InfiniteCarousel
         items={items}
-        renderItem={(item: ItemProps, index) => (
-          <Item {...item} key={`profile-item-${index}`} />
+        renderItem={(item: ProfileItem, index) => (
+          <ProfileItem
+            {...item}
+            key={`profile-item-${index}`}
+            className={itemClassName}
+          />
         )}
-        className="flex-shrink-0"
+        className={cn("flex-shrink-0", carouselClassName)}
+        speed={speedValue}
       />
     </div>
   );
