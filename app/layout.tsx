@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Lato, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/lib";
-
+import { Analytics } from "@vercel/analytics/next";
 const latoSans = Lato({
   subsets: ["latin"],
   variable: "--font-lato",
@@ -101,6 +101,7 @@ export default function RootLayout({
           storageKey="theme"
         >
           {children}
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>
