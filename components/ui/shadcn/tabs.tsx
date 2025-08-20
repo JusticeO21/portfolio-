@@ -1,6 +1,15 @@
 "use client";
 import React, { useState, createContext, useContext, useRef } from "react";
 import { cn } from "@/lib";
+import { motion, Variants } from "framer-motion";
+import dynamic from "next/dynamic";
+
+const AnimatePresence = dynamic(() =>
+  import("framer-motion").then((mod) => mod.AnimatePresence)
+);
+const LayoutGroup = dynamic(() =>
+  import("framer-motion").then((mod) => mod.LayoutGroup)
+);
 
 interface TabContextType {
   activeTab: string;
@@ -20,14 +29,13 @@ const useTabContext = () => {
   return context;
 };
 
-// Main Tabs container
 interface TabsProps {
   defaultValue: string;
   value?: string;
   onValueChange?: (value: string) => void;
   children: React.ReactNode;
   className?: string;
-  persistStates?: boolean; // Control whether to persist states
+  persistStates?: boolean;
 }
 
 export const Tabs: React.FC<TabsProps> = ({
@@ -36,7 +44,7 @@ export const Tabs: React.FC<TabsProps> = ({
   onValueChange,
   children,
   className,
-  persistStates = true, // Default to persisting states
+  persistStates = true,
 }) => {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [mountedTabs, setMountedTabs] = useState(new Set([defaultValue]));
@@ -64,12 +72,13 @@ export const Tabs: React.FC<TabsProps> = ({
         addMountedTab,
       }}
     >
-      <div className={cn("w-full", className)}>{children}</div>
+      <LayoutGroup>
+        <div className={cn("w-full", className)}>{children}</div>
+      </LayoutGroup>
     </TabContext.Provider>
   );
 };
 
-// Tab list container
 interface TabsListProps {
   children: React.ReactNode;
   className?: string;
@@ -89,7 +98,36 @@ export const TabsList: React.FC<TabsListProps> = ({ children, className }) => {
   );
 };
 
-// Individual tab trigger
+const triggerVariants: Variants = {
+  inactive: {
+    scale: 1,
+    y: 0,
+  },
+  active: {
+    scale: 1.02,
+    y: -1,
+    transition: {
+      duration: 0.2,
+      ease: [0.4, 0.0, 0.2, 1],
+    },
+  },
+  hover: {
+    scale: 1.05,
+    y: -2,
+    transition: {
+      duration: 0.15,
+      ease: [0.4, 0.0, 0.2, 1],
+    },
+  },
+  tap: {
+    scale: 0.98,
+    y: 0,
+    transition: {
+      duration: 0.1,
+    },
+  },
+};
+
 interface TabsTriggerProps {
   value: string;
   children: React.ReactNode;
@@ -120,7 +158,7 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = ({
   };
 
   return (
-    <button
+    <motion.button
       role="tab"
       aria-selected={isActive}
       aria-controls={`tabpanel-${value}`}
@@ -135,20 +173,25 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = ({
           : "hover:bg-muted/50 hover:text-foreground",
         className
       )}
+      variants={triggerVariants}
+      initial="inactive"
+      animate={isActive ? "active" : "inactive"}
+      whileHover={!disabled ? "hover" : undefined}
+      whileTap={!disabled ? "tap" : undefined}
+      layout
     >
       {children}
-    </button>
+    </motion.button>
   );
 };
 
-// Tab content panel with advanced state management
 interface TabsContentProps {
   value: string;
   children: React.ReactNode;
   className?: string;
   forceMount?: boolean;
-  keepMounted?: boolean | "once-visited"; // Enhanced options
-  unmountOnHide?: boolean; // Override global persistStates
+  keepMounted?: boolean | "once-visited";
+  unmountOnHide?: boolean;
 }
 
 export const TabsContent: React.FC<TabsContentProps> = ({
@@ -164,7 +207,6 @@ export const TabsContent: React.FC<TabsContentProps> = ({
   const isActive = activeTab === value;
   const mountedRef = useRef(false);
 
-  // Add to mounted tabs when first rendered
   React.useEffect(() => {
     if (isActive && !mountedRef.current) {
       addMountedTab(value);
@@ -172,7 +214,6 @@ export const TabsContent: React.FC<TabsContentProps> = ({
     }
   }, [isActive, value, addMountedTab]);
 
-  // Determine mounting logic
   const shouldMount = React.useMemo(() => {
     if (forceMount) return true;
     if (isActive) return true;
@@ -200,22 +241,27 @@ export const TabsContent: React.FC<TabsContentProps> = ({
   }
 
   return (
-    <div
-      role="tabpanel"
-      id={`tabpanel-${value}`}
-      aria-labelledby={`tab-${value}`}
-      tabIndex={0}
-      className={cn(
-        "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        className
+    <AnimatePresence mode="wait">
+      {isActive && (
+        <motion.div
+          role="tabpanel"
+          id={`tabpanel-${value}`}
+          aria-labelledby={`tab-${value}`}
+          tabIndex={0}
+          className={cn(
+            "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            className
+          )}
+          aria-hidden={!isActive}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4, when: "beforeChildren" }}
+        >
+          {children}
+        </motion.div>
       )}
-      style={{
-        display: isActive ? "" : "none",
-      }}
-      aria-hidden={!isActive}
-    >
-      {children}
-    </div>
+    </AnimatePresence>
   );
 };
 

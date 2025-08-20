@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Justice Owusu – Portfolio",
     description: "Full-stack developer specializing in React, Next.js, Node.js, and cloud solutions.",
-    url: "https://yourdomain.com",
+    url: "jowusu.vercel.app",
     siteName: "Justice Owusu",
     images: [
       {
@@ -61,12 +61,33 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Justice Owusu",
-              url: "https://yourdomain.com",
+              url: "jowusu.vercel.app",
               sameAs: [
                 "https://github.com/justiceowusu",
-                "https://linkedin.com/in/justiceowusu",
+                "https://linkedin.com/in/justice-owusu-43a0a1299",
               ],
               jobTitle: "Full-Stack Developer",
+              worksFor: {
+                "@type": "Organization",
+                name: "AmaliTech",
+              },
+              alumniOf: {
+                "@type": "CollegeOrUniversity",
+                name: "Kwame Nkrumah University of Science and Technology",
+              },
+              knowsAbout: [
+                "JavaScript",
+                "React",
+                "Next.js",
+                "TypeScript",
+                "Node.js",
+                "AWS",
+              ],
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Kuamsi",
+                addressCountry: "Ghana",
+              },
             }),
           }}
         />
