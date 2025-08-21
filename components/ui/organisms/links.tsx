@@ -24,13 +24,13 @@ const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
   {
     url: "https://linkedin.com",
     platform: "linkedin",
-    icon: <LinkedinIcon size={70} />,
+    icon: <LinkedinIcon size={70} className="text-secondary-foreground" />,
     label: "LinkedIn Profile",
   },
   {
     url: "https://github.com",
     platform: "github",
-    icon: <GitHubIcon size={70} />,
+    icon: <GitHubIcon size={70} color="white" />,
     label: "GitHub Profile",
   },
   {
@@ -42,7 +42,7 @@ const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
   {
     url: "mailto:contact@example.com",
     platform: "email",
-    icon: <MailIcon size={70} />,
+    icon: <MailIcon size={70} className="text-black" />,
     label: "Email Me",
   },
 ];

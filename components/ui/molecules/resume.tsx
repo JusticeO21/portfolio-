@@ -23,12 +23,10 @@ export const Resume = ({
   previewResumeLink = "",
 }: ResumeProps) => {
   return (
-    <Card className="shadow-none bg-primary flex flex-row items-center justify-between gap-4 w-full">
+    <Card className="shadow-none bg-primary flex flex-row items-center justify-between gap-4 w-full text-secondary-foreground">
       <CardHeader className="flex flex-col-reverse gap-4 flex-1/2">
         <CardTitle>{title}</CardTitle>
-        <CardDescription className="text-secondary-foreground text-sm">
-          {description}
-        </CardDescription>
+        <CardDescription className=" text-sm">{description}</CardDescription>
       </CardHeader>
       <CardContent className="flex gap-4 items-center">
         <a
@@ -36,7 +34,7 @@ export const Resume = ({
           download
           rel="noopener noreferrer"
           href={downloadResumeLink}
-          className="bg-transparent text-secondary-foreground cursor-pointer size-auto p-1.5"
+          className="bg-transparent cursor-pointer size-auto p-1.5"
           aria-label="Download resume"
         >
           <ArrowBigDownDash className="size-8" />
@@ -44,7 +42,7 @@ export const Resume = ({
         <a
           href={previewResumeLink}
           target="blank"
-          className="bg-transparent text-secondary-foreground cursor-pointer size-auto"
+          className="bg-transparent cursor-pointer size-auto"
           aria-label="Preview resume"
         >
           <Eye className="size-8" />

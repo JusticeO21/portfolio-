@@ -41,9 +41,12 @@ const ProfileItem = ({
 }: ProfileItem & { className?: string }) => {
   return (
     <div
-      className={cn("w-full flex flex-1 gap-2 items-center px-2", className)}
+      className={cn(
+        "w-full flex flex-1 gap-2 items-center px-2 text-secondary-foreground",
+        className
+      )}
     >
-      <span className="text-secondary-foreground font-thin tracking-wider">
+      <span className="font-thin tracking-wider">
         {name.toUpperCase()}
       </span>
       {icon}

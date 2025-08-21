@@ -9,6 +9,8 @@ const client = createClient({
 export async function fetchPortfolio() {
   return await client.getEntry<TypePortfolioSkeleton>(
     "3AqEk9xA8s55dX2nJlprsd",
-    { include: 7 }
+    {
+      include: 7,
+    }
   );
 }

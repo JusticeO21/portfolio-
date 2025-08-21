@@ -20,7 +20,12 @@ export const Profile = ({
   className = "",
 }: ProfileProps) => {
   return (
-    <Card className={cn("bg-primary shadow-none", className)}>
+    <Card
+      className={cn(
+        "bg-primary shadow-none text-secondary-foreground",
+        className
+      )}
+    >
       <CardHeader className="flex flex-col md:flex-row items-center gap-4">
         <div className="relative md:size-35 size-24 rounded-full overflow-hidden">
           <Image

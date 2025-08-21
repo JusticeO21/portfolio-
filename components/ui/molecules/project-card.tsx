@@ -22,19 +22,24 @@ export const ProjectCard = ({
   className,
 }: ProjectCardProps) => {
   return (
-    <Card className={cn("shadow-none bg-primary gap-5", className)}>
+    <Card
+      className={cn(
+        "shadow-none bg-primary gap-5 text-secondary-foreground",
+        className
+      )}
+    >
       <CardContent className="flex flex-col gap-6">
         <div className="relative h-[200px] md:h-[300px] w-full rounded-2xl overflow-hidden">
           <Image src={image} alt="" fill />
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="uppercase text-secondary-foreground text-sm">
+          <span className="uppercase text-sm">
             project at {companyName}
           </span>
           <div className="flex items-center gap-4">
             <h2 className="font-medium text-xl uppercase">{title}</h2>
-            <Link href={link} className="text-secondary-foreground">
+            <Link href={link}>
               <Navigation size={25} />
             </Link>
           </div>

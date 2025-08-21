@@ -19,21 +19,44 @@ const roboto = Roboto_Condensed({
 
 
 export const metadata: Metadata = {
-  title: "Justice Owusu – Portfolio",
-  description: "Full-stack developer specializing in React, Next.js, Node.js, and cloud solutions.",
-  keywords: ["Justice Owusu", "Full-stack developer", "React", "Next.js", "Node.js", "AWS"],
+  title: "Justice Owusu",
+  description:
+    "Full-stack developer specializing in React, Next.js, Node.js, and cloud solutions.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      {
+        url: "/android-chrome-192x192.png",
+        type: "image/png",
+        sizes: "192x192",
+      },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  keywords: [
+    "Justice Owusu",
+    "Full-stack developer",
+    "React",
+    "Next.js",
+    "Node.js",
+    "AWS",
+  ],
   authors: [{ name: "Justice Owusu" }],
   openGraph: {
-    title: "Justice Owusu – Portfolio",
-    description: "Full-stack developer specializing in React, Next.js, Node.js, and cloud solutions.",
-    url: "jowusu.vercel.app",
+    title: "Justice Owusu – software developer",
+    description:
+      "Full-stack developer specializing in React, Next.js, Node.js, and cloud solutions.",
+    url: "justiceowusu.com",
     siteName: "Justice Owusu",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Justice Owusu Portfolio",
+        alt: "Justice Owusu",
       },
     ],
     type: "website",
@@ -42,6 +65,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@_owusudev",
     creator: "@_owusudev",
+  },
+  alternates: {
+    canonical: "https://justiceowusu.com",
   },
 };
 
@@ -61,7 +87,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Justice Owusu",
-              url: "jowusu.vercel.app",
+              url: "justiceowusu.com",
               sameAs: [
                 "https://github.com/justiceowusu",
                 "https://linkedin.com/in/justice-owusu-43a0a1299",

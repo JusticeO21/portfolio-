@@ -20,7 +20,7 @@ export const SkeletonCard = ({
   className?: string;
 }) => (
   <div
-    className={`bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 md:p-6 ${className}`}
+    className={`bg-primary rounded-lg border border-gray-200 dark:border-gray-700 p-4 md:p-6 ${className}`}
   >
     {children}
   </div>
@@ -172,7 +172,7 @@ export const ExperienceCardSkeleton = () => (
 );
 
 export const ProjectCardSkeleton = () => (
-  <SkeletonCard>
+  <SkeletonCard className="bg-">
     <div className="space-y-4 flex-1">
       <SkeletonBox height="h-32" className="w-full rounded-lg" />
       <div className="space-y-3">

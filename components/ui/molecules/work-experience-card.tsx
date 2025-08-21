@@ -14,9 +14,14 @@ export const ExperienceCard = ({
   className,
 }: ExperienceCardProps) => {
   return (
-    <Card className={cn("shadow-none gap-6 bg-primary", className)}>
+    <Card
+      className={cn(
+        "shadow-none gap-6 bg-primary text-secondary-foreground",
+        className
+      )}
+    >
       <CardHeader className="flex flex-col gap-4">
-        <span className="text-secondary-foreground text-sm font-light uppercase">
+        <span className="text-sm font-light uppercase">
           {yearsOfExperience} years of
         </span>
         <h2 className="font-light text-3xl">{description}</h2>
@@ -40,7 +45,7 @@ interface ExperienceProps {
 
 const Experience = ({ role, company, date, outdated }: ExperienceProps) => {
   return (
-    <div className="flex gap-4 items-center justify-between w-full">
+    <div className="flex gap-4 items-center justify-between w-full text-secondary-foreground">
       <h3
         className={cn(
           `font-light text-3xl capitalize ${
