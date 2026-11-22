@@ -98,7 +98,7 @@ export const ProfileBanner = ({
             className={itemClassName}
           />
         )}
-        className={cn("flex-shrink-0", carouselClassName)}
+        className={cn("shrink-0", carouselClassName)}
         speed={speedValue}
       />
     </div>

@@ -2,7 +2,6 @@ import { Menubar, Loading } from "@/components/ui";
 import { fetchPortfolio } from "@/lib/contentful-client";
 import { Suspense } from "react";
 
-export const revalidate = 300;
 
 export default function Home() {
   const portfolio = fetchPortfolio();
