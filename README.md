@@ -22,3 +22,16 @@ Reach me at: [LinkedIn](your-linkedin-url) | [Email](mailto:your-email)
 **E-commerce & Tools**  
 ![Commerce Layer](https://img.shields.io/badge/Commerce_Layer-FF6900?style=for-the-badge&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)  
 ![Jira](https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white) ![Storybook](https://img.shields.io/badge/Storybook-FF4785?style=for-the-badge&logo=storybook&logoColor=white)  
+
+---
+
+### 🔄 Contentful revalidation webhook
+
+Publishing in Contentful refreshes the site instantly via `POST /api/revalidate` (the 5-minute `revalidate` in `app/page.tsx` stays as a fallback).
+
+1. Add `CONTENTFUL_REVALIDATE_SECRET` (any long random string) to `.env.local` and to your hosting provider's environment variables.
+2. In Contentful, go to **Settings → Webhooks → Add Webhook**:
+   - **URL:** `POST https://justiceowusu.com/api/revalidate`
+   - **Triggers:** Entry and Asset → Publish, Unpublish, Delete
+   - **Headers:** add a *secret header* `x-revalidate-secret` with the same value as `CONTENTFUL_REVALIDATE_SECRET`
+3. Save, publish any entry, and check the webhook's **Activity log** for a `200` response.
