@@ -67,7 +67,7 @@ Set the required Contentful values in `.env.local` for local development and in 
 
 ### Content flow and source map
 
-`lib/contentful-client.ts` fetches the portfolio entry from Contentful. `components/ui/templates/menu-bar.tsx` reads its linked profile, projects, work experience, social links, and banner data; `lib/contentful-utils.ts` transforms several linked entries for the UI.
+`app/page.tsx` requests the portfolio entry through `lib/contentful-client.ts`, which fetches it and its linked entries from Contentful. `components/ui/templates/menu-bar.tsx` reads the linked profile, projects, work experience, social links, and banner, then uses `lib/contentful-utils.ts` to transform linked entries into application-facing values consumed by the page's UI sections.
 
 - `app/` contains the home page, root layout, styles, and the revalidation endpoint.
 - `components/ui/` contains the page templates and reusable interface components.
@@ -75,7 +75,7 @@ Set the required Contentful values in `.env.local` for local development and in 
 - `contentful/types/` contains generated Contentful types; `types/` contains application-facing types.
 - `next-sitemap.config.js` configures sitemap and robots output.
 
-Generated Contentful types are not a complete description of the runtime contract: some generated models are unused, and runtime code reads linked entries through additional application types. When changing Contentful content, check the client, transforms, and `menu-bar.tsx` together rather than assuming every generated type is used at runtime.
+Generated Contentful types describe generated models, but are not a complete description of the runtime contract: some generated models are unused, and the application also declares types for linked entries it consumes. When changing Contentful content, check the client, application types, transforms, and `menu-bar.tsx` together rather than assuming every generated type is used at runtime.
 
 ## Contentful revalidation webhook
 
@@ -83,7 +83,7 @@ Publishing in Contentful can refresh the site through `POST /api/revalidate`, wh
 
 1. Set `CONTENTFUL_REVALIDATE_SECRET` to a long random string in `.env.local` and in your hosting environment.
 2. In Contentful, go to **Settings → Webhooks → Add Webhook**:
-   - **URL:** `https://justiceowusu.com/api/revalidate` (use your site's public domain if it differs)
+   - **URL:** `https://your-public-domain/api/revalidate` (replace the hostname with your site's public HTTPS domain)
    - **Triggers:** Entry and Asset → Publish, Unpublish, Delete
    - **Header:** `x-revalidate-secret`, with the same value as `CONTENTFUL_REVALIDATE_SECRET`
-3. Save, publish an entry or asset, and check the webhook's **Activity log** for a `200` response. Requests with a missing or incorrect secret receive `401`.
+3. Save, publish an entry or asset, and check the webhook's **Activity log** for a `200` success response. Requests with a missing or incorrect secret receive `401 Unauthorized`.
