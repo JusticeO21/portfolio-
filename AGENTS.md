@@ -1,3 +1,7 @@
+## Code changes
+
+Before editing code, follow [CODING_STANDARDS.md](CODING_STANDARDS.md). This applies only to code changes, not read-only or documentation-only work.
+
 ## Agent skills
 
 ### Issue tracker
