@@ -32,7 +32,7 @@ These standards apply to agents making code changes in this Next.js, React, and 
 ## Tests and verification
 
 - For behavior changes, add focused automated tests at the highest useful existing seam. Reuse the repository's existing test infrastructure and patterns.
-- If behavior needs coverage but no suitable test infrastructure exists, stop and propose the smallest maintainable setup; do not install a framework or omit required tests without approval.
+- If behavior needs coverage but no suitable test infrastructure exists, stop, propose the smallest maintainable setup, and wait for approval before continuing. Do not install a framework or proceed without required tests unless approved.
 - Run the relevant tests and available quality checks for the change. Investigate failures and report any check that could not be run.
 - Review the final diff for scope, correctness, unused code, temporary files, and accidental secrets. Documentation-only changes need a focused content and diff review; do not add test tooling just for documentation.
 
