@@ -1,6 +1,8 @@
 # Coding Standards
 
-These standards apply to agents making code changes in this Next.js, React, and strict TypeScript repository. Apply them to new and directly touched code; do not turn a focused task into unrelated cleanup.
+These standards govern code changes in this Next.js, React, and strict TypeScript repository. Apply them to new and directly touched code; do not turn a focused task into unrelated cleanup.
+
+Documentation-only work is not governed by the code-quality sections below. Review documentation-only changes for focused content accuracy, clarity, scope, and diff correctness rather than applying code-change testing or tooling requirements.
 
 ## Before changing code
 
@@ -34,7 +36,7 @@ These standards apply to agents making code changes in this Next.js, React, and 
 - For behavior changes, add focused automated tests at the highest useful existing seam. Reuse the repository's existing test infrastructure and patterns.
 - If behavior needs coverage but no suitable test infrastructure exists, stop, propose the smallest maintainable setup, and wait for approval before continuing. Do not install a framework or proceed without required tests unless approved.
 - Run the relevant tests and available quality checks for the change. Investigate failures and report any check that could not be run.
-- Review the final diff for scope, correctness, unused code, temporary files, and accidental secrets. Documentation-only changes need a focused content and diff review; do not add test tooling just for documentation.
+- Review the final code diff for scope, correctness, unused code, temporary files, and accidental secrets.
 
 ## Exceptions
 
