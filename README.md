@@ -29,7 +29,15 @@ This portfolio is a Next.js application. Its public profile, projects, work hist
    pnpm install
    ```
 
-2. Create a `.env.local` file in the repository root and set the variables needed for the features you plan to use.
+2. Create `.env.local` in the repository root with your Contentful credentials:
+
+   ```dotenv
+   CONTENTFUL_SPACE_ID=your-contentful-space-id
+   CONTENTFUL_DELIVERY_TOKEN=your-contentful-delivery-token
+   ```
+
+   Add `CONTENTFUL_REVALIDATE_SECRET` only if you are configuring the revalidation webhook. `.env.local` is ignored by Git; do not commit credentials.
+
 3. Start the development server:
 
    ```sh
