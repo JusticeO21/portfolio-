@@ -1,13 +1,14 @@
-# Justice Owusu Portfolio
+# Portfolio
 
-A personal portfolio built with Next.js, React, TypeScript, Tailwind CSS, and Contentful. It presents profile information, projects, work experience, and social links.
+A Next.js portfolio that presents a professional profile, featured projects, work experience, and social links. Portfolio content is delivered by Contentful and rendered in the application.
 
 ## Tech stack
 
-- Next.js 15 and React 19
-- TypeScript
+- Next.js 15
+- React 19
+- TypeScript 5
 - Tailwind CSS 4
-- Contentful
+- Contentful Delivery API
 
 ---
 
