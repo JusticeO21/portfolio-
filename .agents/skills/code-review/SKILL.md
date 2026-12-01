@@ -22,6 +22,8 @@ Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so th
 
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
 
+Check the changed paths. If every changed file is Markdown (`.md` or `.mdx`), treat the diff as documentation-only: review the Markdown for content, scope, links, and diff correctness, and skip code standards, the smell baseline, and code-tooling rules. If any changed file is not Markdown, use the normal review process below.
+
 ### 2. Identify the spec source
 
 Look for the originating spec, in this order:
@@ -33,9 +35,9 @@ Look for the originating spec, in this order:
 
 ### 3. Identify the standards sources
 
-Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
+For a documentation-only diff, skip this step's code standards and smell-baseline review. Use the documentation checks in step 1 as the Standards-axis review instead. For other diffs, search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
 
-On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
+For code diffs, the Standards axis also carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 
 - **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
 - **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
@@ -57,7 +59,12 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn both sub-agents in parallel
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+For a code diff, issue both sub-agent calls together, in the foreground, and aggregate the reports they return. For a documentation-only diff, use a fresh sub-agent for the documentation review instead of the Standards sub-agent; still use the Spec sub-agent when a spec is available.
+
+The **documentation sub-agent prompt** should include:
+
+- The full diff command and commit list.
+- The brief: "Review the changed Markdown for content accuracy and clarity, scope, links, and diff correctness. Do not apply code standards, code smells, or code-tooling rules. Under 400 words."
 
 **Standards sub-agent prompt** should include:
 
@@ -75,9 +82,9 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 ### 5. Aggregate
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+For a code diff, present the reports under `## Standards` and `## Spec` headings. For a documentation-only diff, use `## Documentation` and `## Spec`. Present findings verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
 
-End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). For documentation-only diffs, count Documentation and Spec findings. Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
 ## Why two axes
 
