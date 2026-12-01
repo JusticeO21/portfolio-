@@ -50,11 +50,11 @@ This portfolio is a Next.js application. Its public profile, projects, work hist
 
 | Variable | Required for | Purpose |
 | --- | --- | --- |
-| `CONTENTFUL_SPACE_ID` | Local app | Identifies the Contentful space containing the portfolio entry. |
-| `CONTENTFUL_DELIVERY_TOKEN` | Local app | Authenticates read requests to Contentful. |
-| `CONTENTFUL_REVALIDATE_SECRET` | Webhook | Shared secret required by the revalidation webhook. |
+| `CONTENTFUL_SPACE_ID` | Required by the app | Identifies the Contentful space containing the portfolio entry. |
+| `CONTENTFUL_DELIVERY_TOKEN` | Required by the app | Authenticates read requests to Contentful. |
+| `CONTENTFUL_REVALIDATE_SECRET` | Optional; webhook only | Shared secret required when using the revalidation webhook. |
 
-Keep actual values in `.env.local` or your hosting environment; never commit them. The repository's `.gitignore` excludes local environment files.
+Set the required Contentful values in `.env.local` for local development and in your hosting environment when deploying. Set `CONTENTFUL_REVALIDATE_SECRET` in both places only when configuring the webhook. Local environment files are ignored by Git; never commit actual values.
 
 ### Common commands
 
